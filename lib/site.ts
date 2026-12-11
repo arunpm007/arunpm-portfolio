@@ -198,7 +198,7 @@ export const projects: Project[] = [
     status: "Open source",
     featured: true,
     repo: "https://github.com/arunpm007/animemind",
-    images: ["/projects/animemind-home.jpg", "/projects/animemind-library.jpg"],
+    images: ["/projects/animemind-dash.jpg", "/projects/animemind-shelf.jpg"],
   },
   {
     title: "Coorg Car Point",
