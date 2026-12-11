@@ -23,7 +23,7 @@ const hand = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: ["6
 
 const title = `${profile.name} — ${profile.role}`;
 const description =
-  "Senior frontend lead engineer — React, Next.js and TypeScript, design systems, single sign-on, security and performance across connected consumer products.";
+  "Frontend engineer and UI/UX team lead — React, Next.js and TypeScript, design systems, single sign-on, security and performance across connected consumer products.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -40,7 +40,9 @@ export const metadata: Metadata = {
     "Three.js",
     "React Three Fiber",
   ],
-  openGraph: { title, description, type: "website", siteName: profile.name },
+  alternates: { canonical: "/" },
+  // og:url lets link previews (LinkedIn, Slack) resolve the page reliably.
+  openGraph: { title, description, type: "website", siteName: profile.name, url: "/" },
   twitter: { card: "summary_large_image", title, description },
 };
 

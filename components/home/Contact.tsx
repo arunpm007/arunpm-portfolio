@@ -29,7 +29,7 @@ export default function Contact() {
               <br />
               something that <span className="text-signal">ships.</span>
             </p>
-            <p className="scrawl mt-5 text-3xl text-fg">open to senior &amp; lead roles — ping me ↓</p>
+            <p className="scrawl mt-5 text-3xl text-fg">open to remote frontend roles — ping me ↓</p>
 
             <div className="mt-8 flex flex-wrap gap-4">
               <a href={`mailto:${profile.email}`} className="btn btn-signal" style={{ boxShadow: "4px 4px 0 rgba(0,0,0,.6)" }}>

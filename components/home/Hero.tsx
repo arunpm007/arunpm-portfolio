@@ -29,7 +29,7 @@ export default function Hero() {
           <div className="relative inline-block">
             <span aria-hidden="true" className="torn absolute inset-x-[-0.75rem] top-[34%] bottom-[30%] z-0" />
             <p className="display relative z-10 text-[clamp(4rem,12vw,11.5rem)] leading-[0.82] text-fg">
-              ARCHITECT<span className="text-signal">.</span>
+              ENGINEER<span className="text-signal">.</span>
             </p>
           </div>
 

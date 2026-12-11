@@ -29,7 +29,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 120, fontWeight: 800, letterSpacing: -2, lineHeight: 1, textTransform: "uppercase" }}>{profile.name}<span style={{ color: "#ff5a1f" }}>.</span></div>
-          <div style={{ marginTop: 20, fontSize: 40, color: "#9c978c" }}>{`Frontend Architect · ${profile.role}`}</div>
+          <div style={{ marginTop: 20, fontSize: 40, color: "#9c978c" }}>{profile.role}</div>
           <div style={{ marginTop: 40, height: 8, width: 160, background: "#ff5a1f" }} />
         </div>
         <div style={{ display: "flex", fontSize: 22, letterSpacing: 2, color: "#9c978c" }}>

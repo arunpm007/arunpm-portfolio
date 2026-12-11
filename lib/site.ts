@@ -1,5 +1,12 @@
+import { careerExperience, careerLookingFor, careerProfile, careerProjects } from "./career.generated";
+
 // ------------------------------------------------------------------
-//  Single source of truth for portfolio content. Follows DESIGN.md:
+//  Facts (titles, dates, bullets, projects, links) come from
+//  career.generated.ts, which job-hunt/career/build.mjs writes from the one
+//  career source shared with the resume and LinkedIn. This file adds the
+//  portfolio-only presentation: statement, strengths, capabilities, images.
+//
+//  Portfolio content. Follows DESIGN.md:
 //  one claim per block, with its proof. No team sizes, no employer
 //  product names, no invented numbers.
 // ------------------------------------------------------------------
@@ -20,23 +27,22 @@ function resolveSiteUrl(): string {
 export const siteUrl = resolveSiteUrl();
 
 export const profile = {
-  name: "Arun P M",
-  role: "Senior Frontend Engineer & Lead",
-  headline: "Frontend architect",
-  location: "Bangalore, India",
-  email: "imarunmanohar007@gmail.com",
-  github: "https://github.com/arunpm007",
-  linkedin: "https://www.linkedin.com/in/arun-p-m-3a9005225/",
+  name: careerProfile.name,
+  role: careerProfile.role,
+  headline: careerProfile.headline,
+  location: careerProfile.location,
+  email: careerProfile.email,
+  github: careerProfile.github,
+  linkedin: careerProfile.linkedin,
   resumeUrl: "/arunpm_resume.pdf",
-  intro:
-    "I build interfaces that feel effortless and hold up at scale — design systems, real-time 3D and native mobile apps. And when a product needs it, I go full-stack to see it through.",
+  intro: careerProfile.intro,
 };
 
 /** Three facts in the hero's bottom bar — the 10-second read. */
 export const heroFacts = [
-  { label: "Role", value: "Senior Frontend Engineer & Lead" },
+  { label: "Role", value: careerProfile.role },
   { label: "Craft", value: "UI architecture · Design systems · 3D · Mobile" },
-  { label: "Status", value: "Open to senior & lead roles" },
+  { label: "Status", value: careerProfile.status },
 ];
 
 /** The scroll statement. **Bold** words get the signal colour. */
@@ -147,34 +153,7 @@ export type Experience = {
   stack: string;
 };
 
-export const experience: Experience[] = [
-  {
-    company: "Etta Global",
-    role: "Senior Lead Engineer, Frontend · UI/UX & Frontend Team Lead",
-    period: "2026 — Now",
-    brief:
-      "Own the frontend architecture of a connected product ecosystem — identity, payments, gaming, digital collectibles and more — and lead UI/UX for a cross-functional team. I build the hard parts myself: real-time 3D and WebGL, immersive gaming interfaces, motion and a layered design system, plus single sign-on and session security. From architecture standards and design reviews to the flows that ship.",
-    lines: [
-      "Own the frontend architecture of a connected product ecosystem — identity, payments, gaming, digital collectibles and more — including the platform shell that sells every product in place.",
-      "Lead frontend and UI/UX for a cross-functional team: architecture standards, design and code reviews, and product decisions turned into shipped flows.",
-      "Built single sign-on and session security, real-time 3D, wallet integration and a layered design system that migrated 80+ legacy screens without a freeze.",
-    ],
-    stack: "Next.js · React · TypeScript · Three.js / R3F · NestJS · PostgreSQL · Redis",
-  },
-  {
-    company: "Vtiger CRM",
-    role: "Software Developer, Flutter",
-    period: "2023 — 2026",
-    brief:
-      "Sole engineer of an enterprise CRM's iOS and Android app — re-platformed it from fragile to stable and shipped field features end to end, from architecture to store releases.",
-    lines: [
-      "Owned an enterprise CRM's mobile app end to end as its sole engineer — architecture, features and store releases on iOS and Android.",
-      "Re-platformed it on Riverpod and MVVM and took it from fragile to stable, closing 50+ production issues.",
-      "Shipped field features: geo-fenced check-in, deep links, document scanning and background push.",
-    ],
-    stack: "Flutter · Dart · Riverpod · Firebase",
-  },
-];
+export const experience: Experience[] = careerExperience;
 
 export type Project = {
   title: string;
@@ -190,50 +169,23 @@ export type Project = {
   hoverHint?: "theme";
 };
 
-export const projects: Project[] = [
-  {
-    title: "IT Support Desk",
-    blurb:
-      "An AI helpdesk for small offices. The assistant streams every step it takes — looking up devices, reading repair history, raising tickets — while an IT dashboard turns fleet data into AI-written insights. Permissions are enforced in code, never in the prompt.",
-    tags: ["Next.js 16", "TypeScript", "Claude API", "Tool use", "Zod", "Tailwind CSS"],
-    status: "Open source",
+/** Display-only extras per project; the text comes from career.generated.ts. */
+const projectDisplay: Record<string, Pick<Project, "featured" | "images" | "hoverHint">> = {
+  "IT Support Desk": {
     featured: true,
-    repo: "https://github.com/arunpm007/it-support-desk",
     images: ["/projects/it-support-desk-light.jpg", "/projects/it-support-desk-dark.jpg"],
     hoverHint: "theme",
   },
-  {
-    title: "AnimeMind",
-    blurb:
-      "A personal watch tracker that works out which seasons you've seen, what comes next and whether it has been released. Versioned REST API, refresh-token rotation with theft detection, row-level security, a rate-limited and cached data provider, and 63 automated tests.",
-    tags: ["Next.js 16", "React 19", "TypeScript", "Drizzle", "PostgreSQL", "Vitest"],
-    status: "Open source",
-    featured: true,
-    repo: "https://github.com/arunpm007/animemind",
-    images: ["/projects/animemind-dash.jpg", "/projects/animemind-shelf.jpg"],
-  },
-  {
-    title: "Coorg Car Point",
-    blurb:
-      "A used-car listings site for a local dealer. The admin lists a car from a phone, with in-browser photo resizing that strips GPS data. Rate-limited sell-your-car form with spam protection, a leads tracker, and owner details kept private by row-level security.",
-    tags: ["Next.js 16", "Supabase", "PostgreSQL", "Tailwind CSS"],
-    status: "Live",
-    featured: true,
-    href: "https://coorg-car-point.netlify.app/",
-    repo: "https://github.com/arunpm007/car-listings",
-    images: ["/projects/coorg-car-point-1.jpg", "/projects/coorg-car-point-2.jpg"],
-  },
-  {
-    title: "Finish — 3D Material Studio",
-    blurb:
-      "A dev tool to edit 3D model materials in the browser — load any GLB, tweak each part's colour, metalness and roughness live, then copy the config into your own project.",
-    tags: ["React Three Fiber", "Three.js", "glTF", "Vite"],
-    status: "Live",
-    href: "https://finish-3d.vercel.app",
-    repo: "https://github.com/arunpm007/material-studio",
-    images: ["/projects/material-studio-1.jpg", "/projects/material-studio-2.png"],
-  },
-];
+  AnimeMind: { featured: true, images: ["/projects/animemind-dash.jpg", "/projects/animemind-shelf.jpg"] },
+  "Coorg Car Point": { featured: true, images: ["/projects/coorg-car-point-1.jpg", "/projects/coorg-car-point-2.jpg"] },
+  "Finish: 3D Material Studio": { images: ["/projects/material-studio-1.jpg", "/projects/material-studio-2.png"] },
+};
+
+export const projects: Project[] = careerProjects.map((p) => ({
+  ...p,
+  status: p.status as Project["status"],
+  ...projectDisplay[p.title],
+}));
 
 export const nav = [
   { label: "Work", href: "#work" },
@@ -245,13 +197,10 @@ export const nav = [
 
 /** Scannable scope chips in the hero — confirmed, scope over task metrics. */
 export const heroScope = [
-  "Senior Engineer & Lead",
+  careerProfile.teamLine,
   "Multi-product ecosystem",
   "Web · iOS · Android · 3D",
 ];
 
 /** What I'm looking for next, shown in Contact. */
-export const lookingFor = [
-  "Senior frontend, frontend architect or lead roles",
-  "Products where design quality, engineering rigour and ownership all matter",
-];
+export const lookingFor = careerLookingFor;
