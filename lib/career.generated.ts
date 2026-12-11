@@ -8,7 +8,7 @@ export const careerProfile = {
   "location": "Bangalore, India",
   "email": "imarunmanohar007@gmail.com",
   "github": "https://github.com/arunpm007",
-  "linkedin": "https://www.linkedin.com/in/arun-p-m-3a9005225/",
+  "linkedin": "https://www.linkedin.com/in/arunpm007/",
   "intro": "I build interfaces that feel effortless and hold up at scale: design systems, real-time 3D and native mobile apps. And when a product needs it, I go full-stack to see it through.",
   "status": "Open to remote frontend & full-stack roles"
 } as const;
