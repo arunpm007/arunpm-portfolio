@@ -10,18 +10,17 @@ export const careerProfile = {
   "github": "https://github.com/arunpm007",
   "linkedin": "https://www.linkedin.com/in/arun-p-m-3a9005225/",
   "intro": "I build interfaces that feel effortless and hold up at scale: design systems, real-time 3D and native mobile apps. And when a product needs it, I go full-stack to see it through.",
-  "status": "Open to remote frontend & full-stack roles",
-  "teamLine": "Leading aUI team"
+  "status": "Open to remote frontend & full-stack roles"
 } as const;
 
 export const careerExperience = [
   {
     "company": "Etta Global",
-    "role": "UI Developer (Contract) · Leading UI/UX and frontend team",
+    "role": "UI Developer (Contract)",
     "period": "2026 — Now",
-    "brief": "Lead UI/UX and frontend for four connected products (identity, payments, a card game and digital collectibles) and build the hard parts myself: single sign-on, session security, server-side checkout, real-time 3D and performance.",
+    "brief": "Own UI/UX and frontend for four connected products (identity, payments, a card game and digital collectibles) and build the hard parts myself: single sign-on, session security, server-side checkout, real-time 3D and performance.",
     "lines": [
-      "Team leadership: Lead a 5-person team of frontend engineers and designers across four connected products. Set UI and design-system standards, run code and design reviews, and turn product decisions into shipped flows while staying hands-on across frontend, NestJS APIs and deploys.",
+      "Frontend ownership: Own UI and design-system standards across four connected products, review code and designs with engineers and designers, and turn product decisions into shipped flows while staying hands-on across frontend, NestJS APIs and deploys.",
       "Single sign-on: Built cross-product sign-in on a shared identity platform: popup flow with redirect fallback, per-product branding, MFA completion, separate session cookies per product and global sign-out across every product.",
       "3D and motion: Built interactive Three.js / React Three Fiber scenes (pack-open reveal, 3D cube, holographic card tilt) with custom GLSL and GSAP, each with a reduced-motion path."
     ],

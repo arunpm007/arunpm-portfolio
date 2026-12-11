@@ -4,7 +4,7 @@ import { profile } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Résumé — Arun P M",
-  description: "Résumé of Arun P M — Frontend Engineer and UI/UX & Frontend Team Lead.",
+  description: "Résumé of Arun P M — Frontend Engineer.",
 };
 
 const downloadName = "Arun-P-M-Resume.pdf";

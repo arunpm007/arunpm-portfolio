@@ -197,7 +197,7 @@ export const nav = [
 
 /** Scannable scope chips in the hero — confirmed, scope over task metrics. */
 export const heroScope = [
-  careerProfile.teamLine,
+  "Frontend & UI ownership",
   "Multi-product ecosystem",
   "Web · iOS · Android · 3D",
 ];

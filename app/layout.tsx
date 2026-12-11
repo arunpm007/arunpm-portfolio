@@ -23,7 +23,7 @@ const hand = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: ["6
 
 const title = `${profile.name} — ${profile.role}`;
 const description =
-  "Frontend engineer and UI/UX team lead — React, Next.js and TypeScript, design systems, single sign-on, security and performance across connected consumer products.";
+  "Frontend engineer — React, Next.js and TypeScript, design systems, single sign-on, security and performance across connected consumer products.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -32,7 +32,6 @@ export const metadata: Metadata = {
   keywords: [
     "Arun P M",
     "Senior Frontend Engineer",
-    "Frontend Lead",
     "Design Systems",
     "React",
     "Next.js",
