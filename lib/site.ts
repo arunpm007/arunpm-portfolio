@@ -4,8 +4,20 @@
 //  product names, no invented numbers.
 // ------------------------------------------------------------------
 
-// Set NEXT_PUBLIC_SITE_URL to the deployed URL (used for link previews).
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3050";
+// Resolve the public site URL (used for metadataBase, sitemap, robots, and
+// link previews). Prefer an explicit NEXT_PUBLIC_SITE_URL; fall back to
+// Vercel's own production domain, then localhost for dev. An empty string
+// counts as unset — Vercel passes "" when the variable is added but left
+// blank, and `??` would not catch that, which breaks `new URL()` at build.
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit;
+  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelDomain) return `https://${vercelDomain}`;
+  return "http://localhost:3050";
+}
+
+export const siteUrl = resolveSiteUrl();
 
 export const profile = {
   name: "Arun P M",
