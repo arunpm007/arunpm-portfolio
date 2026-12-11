@@ -11,13 +11,13 @@ export const careerProfile = {
   "linkedin": "https://www.linkedin.com/in/arun-p-m-3a9005225/",
   "intro": "I build interfaces that feel effortless and hold up at scale: design systems, real-time 3D and native mobile apps. And when a product needs it, I go full-stack to see it through.",
   "status": "Open to remote frontend & full-stack roles",
-  "teamLine": "Leading a 5-person UI team"
+  "teamLine": "Leading aUI team"
 } as const;
 
 export const careerExperience = [
   {
     "company": "Etta Global",
-    "role": "UI Developer (Contract) · Leading a 5-person UI/UX and frontend team",
+    "role": "UI Developer (Contract) · Leading UI/UX and frontend team",
     "period": "2026 — Now",
     "brief": "Lead UI/UX and frontend for four connected products (identity, payments, a card game and digital collectibles) and build the hard parts myself: single sign-on, session security, server-side checkout, real-time 3D and performance.",
     "lines": [
