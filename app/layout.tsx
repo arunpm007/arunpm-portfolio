@@ -7,7 +7,12 @@ import CursorGlow from "@/components/CursorGlow";
 import { profile, siteUrl } from "@/lib/site";
 
 // All three are variable fonts: no weight list, one file each.
-const display = Big_Shoulders({ variable: "--font-big-shoulders", subsets: ["latin"], adjustFontFallback: false });
+const display = Big_Shoulders({
+  variable: "--font-big-shoulders",
+  subsets: ["latin"],
+  adjustFontFallback: false,
+  fallback: ["Arial Narrow", "Arial", "sans-serif"],
+});
 
 const sans = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"] });
 
